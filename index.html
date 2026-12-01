@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thornform — Typographic garden</title>
+<link rel="stylesheet" href="style.css">
+<script src="fonts.js" defer></script>
+<script src="ornaments.js" defer></script>
+<script src="letter-menu.js" defer></script>
+<script src="garden.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span aria-hidden="true">✦</span> Thornform</a>
+  <nav aria-label="Mode"><button id="live" aria-pressed="true">Live type</button><button id="poster" aria-pressed="false">Poster</button></nav>
+</header>
+<main>
+  <div class="workspace">
+    <section class="stage" aria-label="Live artwork">
+      <div class="stage-top"><span><i></i> Live canvas</span><span id="format">Freeform</span></div>
+      <div id="art-scroll" tabindex="0" role="region" aria-label="Artwork" aria-describedby="canvas-help"><canvas id="art" width="1080" height="800" aria-label="Animated lettering"></canvas></div>
+      <div class="stage-bottom">
+        <span id="count"></span>
+        <span class="letter-edit-hint" aria-hidden="true">Right-click a letter</span>
+        <button id="edit-letter" type="button" aria-haspopup="menu" aria-controls="letter-menu-actions" aria-expanded="false" aria-describedby="touch-edit-help">Edit letter</button>
+        <button id="regrow">↻ Regrow</button>
+      </div>
+    </section>
+    <aside aria-label="Artwork controls">
+      <div class="intro"><h1 id="heading">Grow a sigil.</h1><p id="description">Type a word and watch its thorns grow.</p></div>
+      <label for="words">Your text</label>
+      <input id="words" maxlength="60" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Type in English">
+      <div id="shortcuts"><span><kbd>Space</kbd> Split</span><span><kbd>Enter</kbd> Clear</span></div>
+      <label for="aesthetic">Aesthetic</label>
+      <select id="aesthetic"></select>
+      <fieldset><legend>Palette</legend><div id="palettes"></div></fieldset>
+      <fieldset><legend>Ornaments</legend><div id="ornaments"></div></fieldset>
+      <fieldset id="motion" hidden><legend>Motion</legend><div id="motions"></div></fieldset>
+      <div class="export"><span class="label">Export artwork</span><div class="exports">
+        <button id="png">PNG <span>↓</span></button><button id="svg">SVG <span>↓</span></button>
+        <button id="video" hidden>Video loop <span>↓</span></button>
+      </div><output id="status" aria-live="polite"></output></div>
+    </aside>
+  </div>
+</main>
+<p id="canvas-help" class="visually-hidden">Scroll horizontally for long text. Right-click a letter to edit its ornaments. With the canvas focused, use Left or Right Arrow to select a letter and Shift+F10 or the Menu key to open its menu.</p>
+<p id="touch-edit-help" class="visually-hidden">Tap a letter on the canvas to choose a spot, then use Edit letter.</p>
+<span id="letter-menu-anchor" aria-hidden="true" hidden></span>
+<div id="letter-menu" hidden>
+  <div class="letter-menu-heading">
+    <strong id="letter-menu-title"></strong>
+    <span id="letter-menu-label">At this spot</span>
+  </div>
+  <div id="letter-menu-actions" role="menu" aria-labelledby="letter-menu-title letter-menu-label">
+    <div id="letter-menu-options" role="group" aria-labelledby="letter-menu-label"></div>
+    <div class="letter-menu-divider" role="separator"></div>
+    <button id="letter-menu-reset" type="button" role="menuitem" tabindex="-1">Reset this spot</button>
+  </div>
+</div>
+<footer><span>✦ &nbsp; A garden for letterforms</span><span>Latin alphabet</span></footer>
+</body>
+</html>
